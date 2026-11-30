@@ -256,21 +256,7 @@ fun RecommendationScreen(
                 Spacer(Modifier.height(22.dp))
 
                 // EMPTY STATE
-                if (isLoading) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(40.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-                    }
-                } else if (errorMessage != null) {
-                    Text(
-                        text = "레시피를 불러오지 못했어요: $errorMessage",
-                        color = MaterialTheme.colorScheme.error
-                    )
-                } else if (results.isEmpty()) {
+                if (results.isEmpty()) {
 
                     Card(
                         modifier = Modifier.fillMaxWidth(),
