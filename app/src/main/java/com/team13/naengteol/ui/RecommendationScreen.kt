@@ -347,25 +347,14 @@ fun RecommendationScreen(
                     // RECIPE CARDS
                     results.forEach { r ->
 
-                        Card(
+                        NaengteolCard(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 16.dp)
-                                .clickable {
-                                    onRecipeClick(r.recipe.id)
-                                },
-                            shape = RoundedCornerShape(24.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = Color.White
-                            ),
-                            elevation = CardDefaults.cardElevation(
-                                defaultElevation = 1.dp
-                            )
+                                .padding(bottom = 16.dp),
+                            onClick = { onRecipeClick(r.recipe.id) }
                         ) {
 
-                            Column(
-                                modifier = Modifier.padding(20.dp)
-                            ) {
+                            Column {
 
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
