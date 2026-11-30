@@ -22,13 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.team13.naengteol.logic.recommend
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import com.team13.naengteol.data.RecipeDto
-import com.team13.naengteol.data.RecipeRepository
-import com.team13.naengteol.logic.recommendApi
+import com.team13.naengteol.ui.components.NaengteolCard
+import com.team13.naengteol.ui.components.YellowHeader
 
 // BRAND COLORS
 private val BabyYellow = Color(0xFFFFF0B5)
