@@ -59,17 +59,12 @@ fun RecommendationScreen(
     val results = remember(selected, recipes) {
         recommendApi(selected, recipes)
     }
-    Scaffold(
-        containerColor = Cream,
-        modifier = Modifier.fillMaxSize()
-    ) { padding ->
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = padding.calculateBottomPadding())
-                .verticalScroll(rememberScrollState())
-        ) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState())
+    ) {
 
             // HEADER
             Surface(
