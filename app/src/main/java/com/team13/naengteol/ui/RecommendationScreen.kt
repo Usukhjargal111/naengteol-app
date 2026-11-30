@@ -460,7 +460,7 @@ fun RecommendationScreen(
 @Composable
 private fun RecommendationScreenPreview() {
     RecommendationScreen(
-        selected = setOf("계란", "토마토", "양파"),
+        selected = setOf("달걀", "대파", "밥"),
         onRecipeClick = {},
         onBack = {}
     )
