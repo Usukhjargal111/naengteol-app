@@ -25,14 +25,6 @@ import com.team13.naengteol.logic.recommend
 import com.team13.naengteol.ui.components.NaengteolCard
 import com.team13.naengteol.ui.components.YellowHeader
 
-// BRAND COLORS
-private val BabyYellow = Color(0xFFFFF0B5)
-private val Cream = Color(0xFFFFFCF5)
-private val Ink = Color(0xFF302E29)
-private val Muted = Color(0xFF969087)
-private val SoftYellow = Color(0xFFFFF7DC)
-private val Coral = Color(0xFFCF7961)
-private val BorderSoft = Color(0xFFF0EDE5)
 
 @Composable
 fun RecommendationScreen(
