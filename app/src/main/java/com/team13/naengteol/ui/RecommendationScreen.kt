@@ -6,12 +6,30 @@ package com.team13.naengteol.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -22,9 +40,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.team13.naengteol.logic.recommend
-import com.team13.naengteol.ui.components.NaengteolCard
-import com.team13.naengteol.ui.components.YellowHeader
 
+// BRAND COLORS
+private val BabyYellow = Color(0xFFFFF0B5)
+private val Cream = Color(0xFFFFFCF5)
+private val Ink = Color(0xFF302E29)
+private val Muted = Color(0xFF969087)
+private val SoftYellow = Color(0xFFFFF7DC)
+private val Coral = Color(0xFFCF7961)
+private val BorderSoft = Color(0xFFF0EDE5)
 
 @Composable
 fun RecommendationScreen(
@@ -32,39 +56,21 @@ fun RecommendationScreen(
     onRecipeClick: (Int) -> Unit,
     onBack: () -> Unit
 ) {
-    var recipes by remember {
-        mutableStateOf<List<RecipeDto>>(emptyList())
+    val results = remember(selected) {
+        recommend(selected)
     }
 
-    var isLoading by remember {
-        mutableStateOf(true)
-    }
+    Scaffold(
+        containerColor = Cream,
+        modifier = Modifier.fillMaxSize()
+    ) { padding ->
 
-    var errorMessage by remember {
-        mutableStateOf<String?>(null)
-    }
-
-    LaunchedEffect(Unit) {
-        try {
-            isLoading = true
-            errorMessage = null
-            recipes = RecipeRepository.getRecipes()
-        } catch (e: Exception) {
-            errorMessage = e.message ?: "레시피를 불러오지 못했어요."
-        } finally {
-            isLoading = false
-        }
-    }
-
-    val results = remember(selected, recipes) {
-        recommendApi(selected, recipes)
-    }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = padding.calculateBottomPadding())
+                .verticalScroll(rememberScrollState())
+        ) {
 
             // HEADER
             Surface(
@@ -255,7 +261,6 @@ fun RecommendationScreen(
 
                 Spacer(Modifier.height(22.dp))
 
-                // EMPTY STATE
                 if (results.isEmpty()) {
 
                     Card(
@@ -347,14 +352,25 @@ fun RecommendationScreen(
                     // RECIPE CARDS
                     results.forEach { r ->
 
-                        NaengteolCard(
+                        Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 16.dp),
-                            onClick = { onRecipeClick(r.recipe.id) }
+                                .padding(bottom = 16.dp)
+                                .clickable {
+                                    onRecipeClick(r.recipe.id)
+                                },
+                            shape = RoundedCornerShape(24.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color.White
+                            ),
+                            elevation = CardDefaults.cardElevation(
+                                defaultElevation = 1.dp
+                            )
                         ) {
 
-                            Column {
+                            Column(
+                                modifier = Modifier.padding(20.dp)
+                            ) {
 
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
@@ -432,7 +448,7 @@ fun RecommendationScreen(
                                     Spacer(Modifier.height(12.dp))
 
                                     Text(
-                                        text = "추가 필요  ·  ${r.missing.joinToString(", ")}",
+                                        text = "추천 필요  ·  ${r.missing.joinToString(", ")}",
                                         color = Coral,
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.Medium
@@ -465,4 +481,3 @@ private fun RecommendationScreenPreview() {
         onBack = {}
     )
 }
-
