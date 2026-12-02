@@ -40,12 +40,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.team13.naengteol.logic.recommend
-<<<<<<< HEAD
-import com.team13.naengteol.ui.components.NaengteolCard
-import com.team13.naengteol.ui.components.YellowHeader
-=======
->>>>>>> 95dbc06 (fix: use local recipe recommendations)
 
+// BRAND COLORS
+private val BabyYellow = Color(0xFFFFF0B5)
+private val Cream = Color(0xFFFFFCF5)
+private val Ink = Color(0xFF302E29)
+private val Muted = Color(0xFF969087)
+private val SoftYellow = Color(0xFFFFF7DC)
+private val Coral = Color(0xFFCF7961)
+private val BorderSoft = Color(0xFFF0EDE5)
 
 @Composable
 fun RecommendationScreen(
@@ -57,37 +60,6 @@ fun RecommendationScreen(
         recommend(selected)
     }
 
-<<<<<<< HEAD
-    var isLoading by remember {
-        mutableStateOf(true)
-    }
-
-    var errorMessage by remember {
-        mutableStateOf<String?>(null)
-    }
-
-    LaunchedEffect(Unit) {
-        try {
-            isLoading = true
-            errorMessage = null
-            recipes = RecipeRepository.getRecipes()
-        } catch (e: Exception) {
-            errorMessage = e.message ?: "레시피를 불러오지 못했어요."
-        } finally {
-            isLoading = false
-        }
-    }
-
-    val results = remember(selected, recipes) {
-        recommendApi(selected, recipes)
-    }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-    ) {
-=======
     Scaffold(
         containerColor = Cream,
         modifier = Modifier.fillMaxSize()
@@ -99,7 +71,6 @@ fun RecommendationScreen(
                 .padding(bottom = padding.calculateBottomPadding())
                 .verticalScroll(rememberScrollState())
         ) {
->>>>>>> 95dbc06 (fix: use local recipe recommendations)
 
             // HEADER
             Surface(
@@ -290,10 +261,6 @@ fun RecommendationScreen(
 
                 Spacer(Modifier.height(22.dp))
 
-<<<<<<< HEAD
-                // EMPTY STATE
-=======
->>>>>>> 95dbc06 (fix: use local recipe recommendations)
                 if (results.isEmpty()) {
 
                     Card(
@@ -385,14 +352,25 @@ fun RecommendationScreen(
                     // RECIPE CARDS
                     results.forEach { r ->
 
-                        NaengteolCard(
+                        Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 16.dp),
-                            onClick = { onRecipeClick(r.recipe.id) }
+                                .padding(bottom = 16.dp)
+                                .clickable {
+                                    onRecipeClick(r.recipe.id)
+                                },
+                            shape = RoundedCornerShape(24.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color.White
+                            ),
+                            elevation = CardDefaults.cardElevation(
+                                defaultElevation = 1.dp
+                            )
                         ) {
 
-                            Column {
+                            Column(
+                                modifier = Modifier.padding(20.dp)
+                            ) {
 
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
