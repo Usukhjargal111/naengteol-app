@@ -113,33 +113,13 @@ fun RecommendationScreen(
                     }
 
                     Spacer(Modifier.height(24.dp))
-
-                    Text(
-                        text = "YOUR FRIDGE,",
-                        color = Ink.copy(alpha = 0.55f),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 2.sp
-                    )
-
-                    Spacer(Modifier.height(8.dp))
-
-                    Text(
-                        text = "오늘 뭐 먹지?",
-                        color = Ink,
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-
-                    Spacer(Modifier.height(8.dp))
-
-                    Text(
-                        text = "냉장고 속 재료로 맛있는 한 끼를 만들어 봐요.",
-                        color = Ink.copy(alpha = 0.7f),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-
-                    Spacer(Modifier.height(24.dp))
+                    YellowHeader(
+                        title = "오늘 뭐 먹지?",
+                        subtitle = "냉장고 속 재료로 맛있는 한 끼를 만들어 봐요.",
+                        onBack = onBack
+                    ) {
+// 여기에 "내 재료" 카드 옮기기
+                    }
 
                     // INGREDIENT SECTION
                     Surface(
@@ -469,6 +449,30 @@ fun RecommendationScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun YellowHeader(
+    title: String,
+    subtitle: String,
+    onBack: () -> Unit,
+    content: @Composable () -> Unit = {}
+) {
+    Column {
+        Text(
+            text = title,
+            color = Ink,
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.ExtraBold
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = subtitle,
+            color = Ink.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.bodyMedium
+        )
+        content()
     }
 }
 
